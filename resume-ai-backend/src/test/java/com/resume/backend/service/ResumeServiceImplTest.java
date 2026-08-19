@@ -9,7 +9,6 @@ import org.springframework.ai.chat.prompt.Prompt;
 import tools.jackson.databind.ObjectMapper;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
-import com.resume.backend.DTO.Skill;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -101,7 +100,7 @@ class ResumeServiceImplTest {
           "personalInformation": {
             "fullName": "Ashay Patil",
             "email": "ashay.patil@example.com",
-            "phoneNumber": "+91-9876543210",
+            "phoneNumber": "+91-1234567890",
             "location": "Pune, Maharashtra",
             "linkedIn": "https://linkedin.com/in/ashaypatil",
             "gitHub": "https://github.com/ashaypatil",
@@ -109,34 +108,10 @@ class ResumeServiceImplTest {
           },
           "summary": "Computer Engineering student with strong experience in Java, Spring Boot, backend development, artificial intelligence, cloud technologies and DevOps. Interested in building scalable backend systems and AI-powered applications.",
           "skills": [
-            {
-              "title": "Java",
-              "level": "Advanced"
-            },
-            {
-              "title": "Spring Boot",
-              "level": "Advanced"
-            },
-            {
-              "title": "Python",
-              "level": "Intermediate"
-            },
-            {
-              "title": "JavaScript",
-              "level": "Intermediate"
-            },
-            {
-              "title": "SQL",
-              "level": "Advanced"
-            },
-            {
-              "title": "Docker",
-              "level": "Intermediate"
-            },
-            {
-              "title": "Kubernetes",
-              "level": "Intermediate"
-            }
+            "programmingLanguages" : ["Java", "JavaScript", "Python", "C"],
+            "development": ["Spring Boot", "React.js", "Node.js"],
+            "databaseAndCloud": ["MySQL", "MongoDB", "AWS"],
+            "otherSkills": ["Communication", "Teamwork", "Leadership"]
           ],
           "experience": [
             {
@@ -213,46 +188,6 @@ class ResumeServiceImplTest {
               "extraInformation": "Solved more than 230 data structures and algorithms problems."
             }
           ],
-          "languages": [
-            {
-              "id": 1,
-              "name": "English"
-            },
-            {
-              "id": 2,
-              "name": "Hindi"
-            },
-            {
-              "id": 3,
-              "name": "Marathi"
-            }
-          ],
-          "interests": [
-            {
-              "id": 1,
-              "name": "Artificial Intelligence"
-            },
-            {
-              "id": 2,
-              "name": "Backend Development"
-            },
-            {
-              "id": 3,
-              "name": "Distributed Systems"
-            },
-            {
-              "id": 4,
-              "name": "Cloud Computing"
-            },
-            {
-              "id": 5,
-              "name": "DevOps"
-            },
-            {
-              "id": 6,
-              "name": "Competitive Programming"
-            }
-          ]
         }
         """;
 
