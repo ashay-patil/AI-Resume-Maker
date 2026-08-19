@@ -107,12 +107,12 @@ class ResumeServiceImplTest {
             "portfolio": null
           },
           "summary": "Computer Engineering student with strong experience in Java, Spring Boot, backend development, artificial intelligence, cloud technologies and DevOps. Interested in building scalable backend systems and AI-powered applications.",
-          "skills": [
+          "skills": {
             "programmingLanguages" : ["Java", "JavaScript", "Python", "C"],
             "development": ["Spring Boot", "React.js", "Node.js"],
             "databaseAndCloud": ["MySQL", "MongoDB", "AWS"],
             "otherSkills": ["Communication", "Teamwork", "Leadership"]
-          ],
+          },
           "experience": [
             {
               "jobTitle": "Technology Expert Summer Intern",
@@ -187,7 +187,7 @@ class ResumeServiceImplTest {
               "year": "2026",
               "extraInformation": "Solved more than 230 data structures and algorithms problems."
             }
-          ],
+          ]
         }
         """;
 

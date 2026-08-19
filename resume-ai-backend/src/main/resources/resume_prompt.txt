@@ -18,6 +18,28 @@ IMPORTANT RULES:
 13. Preserve the user's information accurately while improving grammar and formatting where appropriate.
 14. All values must match the specified data types.
 15. The final response must be directly parseable using a standard JSON parser such as Jackson ObjectMapper in Java.
+16. You may improve grammar and formatting, but MUST NOT change the meaning.
+17. All arrays must contain only values of the specified type.
+18. The "skills" field MUST ALWAYS be an OBJECT containing exactly these four arrays:
+    - programmingLanguages
+    - development
+    - databaseAndCloud
+    - otherSkills
+19. NEVER return "skills" as an array.
+20. If no skills are found, return:
+    "skills": {
+        "programmingLanguages": [],
+        "development": [],
+        "databaseAndCloud": [],
+        "otherSkills": []
+    }
+21. For experience, education, certifications, projects, and achievements:
+    - If information exists, create one object per distinct item.
+    - If no information exists, return [].
+22. Do NOT create fake experience, companies, job titles, locations, dates, certifications, projects, or achievements.
+23. Do NOT infer a company name from a project name.
+24. Do NOT invent email addresses, phone numbers, URLs, locations, dates, or organizations.
+25. The final output MUST be directly deserializable by Jackson ObjectMapper.
 
 USER DESCRIPTION:
 "{{userDescription}}"
@@ -104,10 +126,10 @@ summary:
 - string
 
 skills:
-    programmingLanguages: array of strings,
-    development: array of strings,
-    databaseAndCloud: array of strings,
-    otherSkills: array of strings
+- programmingLanguages: array of strings,
+- development: array of strings,
+- databaseAndCloud: array of strings,
+- otherSkills: array of strings
 
 experience:
 - array of objects
