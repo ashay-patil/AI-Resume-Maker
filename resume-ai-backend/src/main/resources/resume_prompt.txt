@@ -37,12 +37,12 @@ OUTPUT JSON SCHEMA:
 
   "summary": "",
 
-  "skills": [
-    {
-      "title": "",
-      "level": ""
-    }
-  ],
+  "skills": {
+    "programmingLanguages" : [],
+    "development" : [],
+    "databaseAndCloud" : [],
+    "otherSkills" : []
+  },
 
   "experience": [
     {
@@ -87,20 +87,6 @@ OUTPUT JSON SCHEMA:
       "extraInformation": ""
     }
   ],
-
-  "languages": [
-    {
-      "id": 0,
-      "name": ""
-    }
-  ],
-
-  "interests": [
-    {
-      "id": 0,
-      "name": ""
-    }
-  ]
 }
 
 FIELD TYPE REQUIREMENTS:
@@ -118,9 +104,10 @@ summary:
 - string
 
 skills:
-- array of objects
-- title: string
-- level: string
+    programmingLanguages: array of strings,
+    development: array of strings,
+    databaseAndCloud: array of strings,
+    otherSkills: array of strings
 
 experience:
 - array of objects
@@ -155,16 +142,6 @@ achievements:
 - title: string
 - year: string
 - extraInformation: string
-
-languages:
-- array of objects
-- id: number
-- name: string
-
-interests:
-- array of objects
-- id: number
-- name: string
 
 FINAL VALIDATION BEFORE RESPONDING:
 - Is the response valid JSON?
