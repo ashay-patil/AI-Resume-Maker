@@ -24,9 +24,9 @@ public class ResumeServiceImpl implements ResumeService {
         String promptContent = this.putValuesToTemplate(promptString, Map.of(
                 "userDescription", userResumeDescription
         ));
-        System.out.println(promptContent);
         Prompt prompt = new Prompt(promptContent);
         String response = chatClient.prompt(prompt).call().content();
+        // parse this response into a json object and then send back. Accordingly I have to change the unit test
         return response;
     }
 
