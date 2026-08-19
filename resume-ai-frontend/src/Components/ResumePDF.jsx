@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
         fontSize: 22,
         fontFamily: "Helvetica-Bold",
         textAlign: "center",
-        marginBottom: 4,
+        padding:15,
         letterSpacing: 0.5
     },
 
