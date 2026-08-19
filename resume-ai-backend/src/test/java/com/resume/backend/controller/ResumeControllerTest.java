@@ -1,5 +1,6 @@
 package com.resume.backend.controller;
 
+import com.resume.backend.DTO.ResumeResponse;
 import com.resume.backend.service.ResumeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +27,14 @@ class ResumeControllerTest {
     @Test
     void generateResume_shouldReturnResumeResponse() throws Exception {
 
-        String userDescription = "I am a Java developer with Spring Boot experience";
-        String expectedResponse = "Generated resume response";
+        String userDescription =
+                "I am a Java developer with Spring Boot experience";
+
+        ResumeResponse expectedResponse = new ResumeResponse();
+
+        expectedResponse.setSummary(
+                "Java developer with Spring Boot experience"
+        );
 
         when(resumeService.generateResumeResponse(userDescription))
                 .thenReturn(expectedResponse);
@@ -38,7 +45,12 @@ class ResumeControllerTest {
                                 .content(userDescription)
                 )
                 .andExpect(status().isOk())
-                .andExpect(content().string(expectedResponse));
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(content().json("""
+                    {
+                        "summary": "Java developer with Spring Boot experience"
+                    }
+                    """));
 
         verify(resumeService)
                 .generateResumeResponse(userDescription);

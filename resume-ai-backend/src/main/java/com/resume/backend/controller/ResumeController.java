@@ -1,5 +1,6 @@
 package com.resume.backend.controller;
 
+import com.resume.backend.DTO.ResumeResponse;
 import com.resume.backend.service.ResumeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,7 +18,7 @@ public class ResumeController {
     private ResumeService resumeService;
 
     @PostMapping
-    public String generateResumeResponse(@RequestBody String userDescription) throws IOException {
+    public ResumeResponse generateResumeResponse(@RequestBody String userDescription) throws IOException {
         return resumeService.generateResumeResponse(userDescription);
     }
 }

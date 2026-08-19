@@ -1,9 +1,11 @@
 package com.resume.backend.service;
 
+import com.resume.backend.DTO.ResumeResponse;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,20 +16,23 @@ import java.util.Map;
 public class ResumeServiceImpl implements ResumeService {
 
     private ChatClient chatClient;
+    private ObjectMapper objectMapper;
 
-    public  ResumeServiceImpl(ChatClient.Builder builder){
+    public  ResumeServiceImpl(ChatClient.Builder builder,ObjectMapper objectMapper){
         this.chatClient = builder.build();
+        this.objectMapper = objectMapper;
     }
+
     @Override
-    public String generateResumeResponse(String userResumeDescription) throws IOException {
+    public ResumeResponse generateResumeResponse(String userResumeDescription) throws IOException {
         String promptString = this.loadPromptFromFile("resume_prompt.txt");
         String promptContent = this.putValuesToTemplate(promptString, Map.of(
                 "userDescription", userResumeDescription
         ));
         Prompt prompt = new Prompt(promptContent);
-        String response = chatClient.prompt(prompt).call().content();
-        // parse this response into a json object and then send back. Accordingly I have to change the unit test
-        return response;
+        String chatClientResponse = chatClient.prompt(prompt).call().content();
+        ResumeResponse resumeResponse = objectMapper.readValue(chatClientResponse, ResumeResponse.class);
+        return resumeResponse;
     }
 
     private String loadPromptFromFile(String filename) throws IOException {
