@@ -298,17 +298,3 @@ The prompt instructs the AI to return a fixed JSON structure that is deserialize
 * Certifications
 * Projects
 * Achievements
-
-## Future Improvements
-
-* PDF resume generation
-* Multiple resume templates
-* Resume preview
-* ATS score and optimization
-* Job-description based resume customization
-* User authentication
-* Save multiple resumes
-* Database integration
-* Cloud deployment
-* Support for additional AI models
-
