@@ -11,67 +11,72 @@ import {
 const styles = StyleSheet.create({
 
     page: {
-        paddingTop: 42,
-        paddingBottom: 42,
-        paddingHorizontal: 48,
+        paddingTop: 40,
+        paddingBottom: 40,
+        paddingHorizontal: 50,
         fontFamily: "Helvetica",
         fontSize: 10,
         color: "#1a1a1a",
         lineHeight: 1.35
     },
 
+    // ---------- HEADER ----------
 
     name: {
-        fontSize: 22,
+        fontSize: 24,
         fontFamily: "Helvetica-Bold",
         textAlign: "center",
-        padding:15,
-        letterSpacing: 0.5
+        letterSpacing: 1,
+        marginBottom: 6,
+        padding: 10,
     },
 
-    contact: {
-        textAlign: "center",
+    contactLine: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        alignItems: "center",
         fontSize: 9.5,
-        color: "#333",
-        marginBottom: 2
+        color: "#1a1a1a",
+        marginBottom: 10
     },
 
-    links: {
-        textAlign: "center",
+    contactText: {
+        fontSize: 9.5
+    },
+
+    contactSeparator: {
         fontSize: 9.5,
-        marginBottom: 12
+        marginHorizontal: 5,
+        color: "#1a1a1a"
     },
 
     link: {
-        color: "#1a1a1a",
-        textDecoration: "none"
-    },
-
-    divider: {
-        marginTop: 8,
-        marginBottom: 2
+        color: "#2952a3",
+        textDecoration: "none",
+        fontSize: 9.5
     },
 
     // ---------- SECTIONS ----------
 
     section: {
-        marginTop: 12
+        marginTop: 10
     },
 
     sectionTitle: {
         fontSize: 11,
         fontFamily: "Helvetica-Bold",
-        letterSpacing: 1,
-        borderBottomWidth: 1.2,
+        letterSpacing: 0.5,
+        borderBottomWidth: 1,
         borderBottomColor: "#1a1a1a",
-        paddingBottom: 4,
-        marginBottom: 8,
+        paddingBottom: 3,
+        marginBottom: 7,
         textTransform: "uppercase"
     },
 
     summary: {
         fontSize: 10,
-        lineHeight: 1.45,
+        lineHeight: 1.4,
         textAlign: "justify"
     },
 
@@ -79,11 +84,11 @@ const styles = StyleSheet.create({
 
     skillRow: {
         flexDirection: "row",
-        marginBottom: 4
+        marginBottom: 3
     },
 
     skillTitle: {
-        width: 118,
+        width: 115,
         fontFamily: "Helvetica-Bold",
         fontSize: 9.5
     },
@@ -91,13 +96,13 @@ const styles = StyleSheet.create({
     skillText: {
         flex: 1,
         fontSize: 9.5,
-        lineHeight: 1.4
+        lineHeight: 1.35
     },
 
-    // ---------- ITEM BLOCKS (experience / education / projects / etc.) ----------
+    // ---------- ITEM BLOCKS ----------
 
     item: {
-        marginBottom: 10
+        marginBottom: 8
     },
 
     itemHeader: {
@@ -107,18 +112,22 @@ const styles = StyleSheet.create({
     },
 
     itemTitle: {
-        fontSize: 10.5,
-        fontFamily: "Helvetica-Bold"
+        fontSize: 10,
+        fontFamily: "Helvetica-Bold",
+        flex: 1,
+        paddingRight: 8
     },
 
     itemRight: {
         fontSize: 9,
         color: "#333",
-        textAlign: "right"
+        textAlign: "right",
+        flexShrink: 0
     },
 
+    // Italic tech stack line
     itemSubTitle: {
-        fontSize: 9.5,
+        fontSize: 9,
         fontFamily: "Helvetica-Oblique",
         color: "#333",
         marginTop: 1,
@@ -127,7 +136,8 @@ const styles = StyleSheet.create({
 
     bulletRow: {
         flexDirection: "row",
-        marginTop: 2
+        marginTop: 2,
+        paddingLeft: 4
     },
 
     bulletPoint: {
@@ -141,29 +151,42 @@ const styles = StyleSheet.create({
         lineHeight: 1.4
     },
 
-    technologies: {
-        marginTop: 4,
-        fontSize: 9,
-        color: "#333"
+    subBulletRow: {
+        flexDirection: "row",
+        marginTop: 2,
+        paddingLeft: 16
     },
 
-    technologiesLabel: {
-        fontFamily: "Helvetica-Bold"
+    subBulletPoint: {
+        width: 10,
+        fontSize: 9
+    },
+
+    subBulletText: {
+        flex: 1,
+        fontSize: 9,
+        color: "#333",
+        lineHeight: 1.35
     }
 });
 
-// Splits a responsibility/description field into clean bullet lines.
-// Accepts either an array of strings or a single string that may contain
-// newlines or "•"/"-" separated sentences.
+// Handles responsibility / description:
+// accepts a plain string (newline or sentence-separated) OR an array.
 const toBullets = (value) => {
     if (!value) return [];
-    if (Array.isArray(value)) {
-        return value.map((v) => v.trim()).filter(Boolean);
-    }
+    if (Array.isArray(value)) return value.map((v) => v.trim()).filter(Boolean);
     return value
-        .split(/\r?\n|(?<=[.;])\s*(?=[A-Z•-])/)
+        .split(/\r?\n|(?<=[.;])\s*(?=[A-Z•\-])/)
         .map((v) => v.replace(/^[•\-]\s*/, "").trim())
         .filter(Boolean);
+};
+
+// Handles comma-separated fields (technologiesUsed, skills):
+// accepts a plain comma-separated string OR an array.
+const toList = (value) => {
+    if (!value) return [];
+    if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);
+    return String(value).split(",").map((v) => v.trim()).filter(Boolean);
 };
 
 const BulletList = ({ items }) => (
@@ -177,13 +200,47 @@ const BulletList = ({ items }) => (
     </>
 );
 
-const ResumePDF = ({ resume }) => {
+const SubBulletList = ({ items }) => (
+    <>
+        {items.map((line, i) => (
+            <View style={styles.subBulletRow} key={i}>
+                <Text style={styles.subBulletPoint}>◦</Text>
+                <Text style={styles.subBulletText}>{line}</Text>
+            </View>
+        ))}
+    </>
+);
 
+// Renders items separated by " | " on a single centred line.
+// Each part can be a plain string or a React-PDF element (Link).
+const PipedLine = ({ parts }) => {
+    const visible = parts.filter(Boolean);
+    return (
+        <View style={styles.contactLine}>
+            {visible.map((part, i) => (
+                <React.Fragment key={i}>
+                    {typeof part === "string"
+                        ? <Text style={styles.contactText}>{part}</Text>
+                        : part
+                    }
+                    {i < visible.length - 1 && (
+                        <Text style={styles.contactSeparator}>|</Text>
+                    )}
+                </React.Fragment>
+            ))}
+        </View>
+    );
+};
+
+const ResumePDF = ({ resume }) => {
     const personal = resume.personalInformation;
 
-    const contactParts = [
-        personal.email,
+    const contactNodes = [
         personal.phoneNumber,
+        personal.email,
+        personal.linkedIn  && <Link src={personal.linkedIn}  style={styles.link}>LinkedIn</Link>,
+        personal.gitHub    && <Link src={personal.gitHub}    style={styles.link}>Github</Link>,
+        personal.portfolio && <Link src={personal.portfolio} style={styles.link}>Portfolio</Link>,
         personal.location
     ].filter(Boolean);
 
@@ -194,35 +251,8 @@ const ResumePDF = ({ resume }) => {
                 {/* NAME */}
                 <Text style={styles.name}>{personal.fullName}</Text>
 
-                {/* CONTACT */}
-                {contactParts.length > 0 && (
-                    <Text style={styles.contact}>
-                        {contactParts.join("   |   ")}
-                    </Text>
-                )}
-
-                {/* LINKS */}
-                {(personal.linkedIn || personal.gitHub || personal.portfolio) && (
-                    <Text style={styles.links}>
-                        {personal.linkedIn && (
-                            <Link src={personal.linkedIn} style={styles.link}>
-                                LinkedIn
-                            </Link>
-                        )}
-                        {personal.linkedIn && (personal.gitHub || personal.portfolio) && "   |   "}
-                        {personal.gitHub && (
-                            <Link src={personal.gitHub} style={styles.link}>
-                                GitHub
-                            </Link>
-                        )}
-                        {personal.gitHub && personal.portfolio && "   |   "}
-                        {personal.portfolio && (
-                            <Link src={personal.portfolio} style={styles.link}>
-                                Portfolio
-                            </Link>
-                        )}
-                    </Text>
-                )}
+                {/* CONTACT + LINKS */}
+                {contactNodes.length > 0 && <PipedLine parts={contactNodes} />}
 
                 {/* SUMMARY */}
                 {resume.summary && (
@@ -232,142 +262,152 @@ const ResumePDF = ({ resume }) => {
                     </View>
                 )}
 
-                {/* SKILLS */}
-                <View style={styles.section}>
-                    <Text style={styles.sectionTitle}>Skills</Text>
-
-                    {resume.skills.programmingLanguages?.length > 0 && (
-                        <View style={styles.skillRow}>
-                            <Text style={styles.skillTitle}>Programming</Text>
-                            <Text style={styles.skillText}>
-                                {resume.skills.programmingLanguages.join(", ")}
-                            </Text>
-                        </View>
-                    )}
-
-                    {resume.skills.development?.length > 0 && (
-                        <View style={styles.skillRow}>
-                            <Text style={styles.skillTitle}>Development</Text>
-                            <Text style={styles.skillText}>
-                                {resume.skills.development.join(", ")}
-                            </Text>
-                        </View>
-                    )}
-
-                    {resume.skills.databaseAndCloud?.length > 0 && (
-                        <View style={styles.skillRow}>
-                            <Text style={styles.skillTitle}>Database & Cloud</Text>
-                            <Text style={styles.skillText}>
-                                {resume.skills.databaseAndCloud.join(", ")}
-                            </Text>
-                        </View>
-                    )}
-
-                    {resume.skills.otherSkills?.length > 0 && (
-                        <View style={styles.skillRow}>
-                            <Text style={styles.skillTitle}>Other</Text>
-                            <Text style={styles.skillText}>
-                                {resume.skills.otherSkills.join(", ")}
-                            </Text>
-                        </View>
-                    )}
-                </View>
-
-                {/* EXPERIENCE */}
-                {resume.experience?.length > 0 && (
-                    <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>Experience</Text>
-
-                        {resume.experience.map((exp, index) => (
-                            <View style={styles.item} key={index} wrap={false}>
-                                <View style={styles.itemHeader}>
-                                    <Text style={styles.itemTitle}>{exp.jobTitle}</Text>
-                                    <Text style={styles.itemRight}>{exp.duration}</Text>
-                                </View>
-
-                                <Text style={styles.itemSubTitle}>
-                                    {[exp.company, exp.location].filter(Boolean).join(" | ")}
-                                </Text>
-
-                                <BulletList items={toBullets(exp.responsibility)} />
-                            </View>
-                        ))}
-                    </View>
-                )}
-
                 {/* EDUCATION */}
-                {resume.education?.length > 0 && (
+                {resume.education?.filter(e => e.degree || e.university).length > 0 && (
                     <View style={styles.section}>
                         <Text style={styles.sectionTitle}>Education</Text>
-
-                        {resume.education.map((edu, index) => (
-                            <View style={styles.item} key={index} wrap={false}>
+                        {resume.education.map((edu, i) => (
+                            <View style={styles.item} key={i} wrap={false}>
                                 <View style={styles.itemHeader}>
-                                    <Text style={styles.itemTitle}>{edu.degree}</Text>
-                                    <Text style={styles.itemRight}>{edu.graduationYear}</Text>
-                                </View>
-
-                                <Text style={styles.itemSubTitle}>
-                                    {[edu.university, edu.location].filter(Boolean).join(" | ")}
-                                </Text>
-                            </View>
-                        ))}
-                    </View>
-                )}
-
-                {/* PROJECTS */}
-                {resume.projects?.length > 0 && (
-                    <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>Projects</Text>
-
-                        {resume.projects.map((project, index) => (
-                            <View style={styles.item} key={index} wrap={false}>
-                                <Text style={styles.itemTitle}>{project.title}</Text>
-
-                                <BulletList items={toBullets(project.description)} />
-
-                                {project.technologiesUsed?.length > 0 && (
-                                    <Text style={styles.technologies}>
-                                        <Text style={styles.technologiesLabel}>Technologies: </Text>
-                                        {project.technologiesUsed.join(", ")}
+                                    <Text style={styles.itemTitle}>
+                                        {[edu.university, edu.degree].filter(Boolean).join(" – ")}
                                     </Text>
+                                    <Text style={styles.itemRight}>
+                                        {[edu.graduationYear, edu.location].filter(Boolean).join("  ")}
+                                    </Text>
+                                </View>
+                                {edu.cgpa && (
+                                    <SubBulletList items={[`CGPA: ${edu.cgpa}`]} />
                                 )}
                             </View>
                         ))}
                     </View>
                 )}
 
-                {/* CERTIFICATIONS */}
-                {resume.certifications?.length > 0 && (
+                {/* EXPERIENCE */}
+                {resume.experience?.filter(e => e.company || e.jobTitle).length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>Certifications</Text>
-
-                        {resume.certifications.map((cert, index) => (
-                            <View style={styles.item} key={index} wrap={false}>
+                        <Text style={styles.sectionTitle}>Experience</Text>
+                        {resume.experience.map((exp, i) => (
+                            <View style={styles.item} key={i} wrap={false}>
                                 <View style={styles.itemHeader}>
-                                    <Text style={styles.itemTitle}>{cert.title}</Text>
-                                    <Text style={styles.itemRight}>{cert.year}</Text>
+                                    <Text style={styles.itemTitle}>
+                                        {[exp.company, exp.location].filter(Boolean).join(", ")}
+                                        {exp.jobTitle ? ` - ${exp.jobTitle}` : ""}
+                                    </Text>
+                                    <Text style={styles.itemRight}>{exp.duration}</Text>
                                 </View>
-                                <Text style={styles.itemSubTitle}>{cert.issuingOrganization}</Text>
+                                <BulletList items={toBullets(exp.responsibility)} />
                             </View>
                         ))}
                     </View>
                 )}
 
-                {/* ACHIEVEMENTS */}
-                {resume.achievements?.length > 0 && (
+                {/* PROJECTS */}
+                {resume.projects?.filter(p => p.title).length > 0 && (
                     <View style={styles.section}>
-                        <Text style={styles.sectionTitle}>Achievements</Text>
-
-                        {resume.achievements.map((achievement, index) => (
-                            <View style={styles.item} key={index} wrap={false}>
-                                <View style={styles.itemHeader}>
-                                    <Text style={styles.itemTitle}>{achievement.title}</Text>
-                                    <Text style={styles.itemRight}>{achievement.year}</Text>
+                        <Text style={styles.sectionTitle}>Projects</Text>
+                        {resume.projects.map((project, i) => {
+                            // support both field names: githubLink (form) and link (AI)
+                            const href = project.githubLink || project.link || "";
+                            const techs = toList(project.technologiesUsed);
+                            return (
+                                <View style={styles.item} key={i} wrap={false}>
+                                    <View style={styles.itemHeader}>
+                                        <Text style={styles.itemTitle}>
+                                            {project.title}
+                                            {href ? "  [Link: " : ""}
+                                            {href
+                                                ? <Link src={href} style={styles.link}>GitHub</Link>
+                                                : null}
+                                            {href ? "]" : ""}
+                                        </Text>
+                                    </View>
+                                    {techs.length > 0 && (
+                                        <Text style={styles.itemSubTitle}>
+                                            Tech Stack: {techs.join(", ")}
+                                        </Text>
+                                    )}
+                                    <BulletList items={toBullets(project.description)} />
                                 </View>
-                                <Text style={styles.summary}>{achievement.extraInformation}</Text>
+                            );
+                        })}
+                    </View>
+                )}
+
+                {/* SKILLS */}
+                {(
+                    toList(resume.skills.programmingLanguages).length > 0 ||
+                    toList(resume.skills.development).length > 0 ||
+                    toList(resume.skills.databaseAndCloud).length > 0 ||
+                    toList(resume.skills.otherSkills).length > 0
+                ) && (
+                    <View style={styles.section}>
+                        <Text style={styles.sectionTitle}>Skills</Text>
+
+                        {toList(resume.skills.programmingLanguages).length > 0 && (
+                            <View style={styles.skillRow}>
+                                <Text style={styles.skillTitle}>Languages</Text>
+                                <Text style={styles.skillText}>
+                                    {toList(resume.skills.programmingLanguages).join(", ")}
+                                </Text>
                             </View>
-                        ))}
+                        )}
+                        {toList(resume.skills.development).length > 0 && (
+                            <View style={styles.skillRow}>
+                                <Text style={styles.skillTitle}>Web Development</Text>
+                                <Text style={styles.skillText}>
+                                    {toList(resume.skills.development).join(", ")}
+                                </Text>
+                            </View>
+                        )}
+                        {toList(resume.skills.databaseAndCloud).length > 0 && (
+                            <View style={styles.skillRow}>
+                                <Text style={styles.skillTitle}>Database & Cloud</Text>
+                                <Text style={styles.skillText}>
+                                    {toList(resume.skills.databaseAndCloud).join(", ")}
+                                </Text>
+                            </View>
+                        )}
+                        {toList(resume.skills.otherSkills).length > 0 && (
+                            <View style={styles.skillRow}>
+                                <Text style={styles.skillTitle}>Tools & Others</Text>
+                                <Text style={styles.skillText}>
+                                    {toList(resume.skills.otherSkills).join(", ")}
+                                </Text>
+                            </View>
+                        )}
+                    </View>
+                )}
+
+                {/* CERTIFICATIONS */}
+                {resume.certifications?.filter(c => c.title).length > 0 && (
+                    <View style={styles.section}>
+                        <Text style={styles.sectionTitle}>Certifications</Text>
+                        <BulletList
+                            items={resume.certifications
+                                .filter(c => c.title)
+                                .map((cert) =>
+                                    [cert.title, cert.issuingOrganization].filter(Boolean).join(" – ") +
+                                    (cert.year ? ` (${cert.year})` : "")
+                                )}
+                        />
+                    </View>
+                )}
+
+                {/* HONORS AND ACHIEVEMENTS */}
+                {resume.achievements?.filter(a => a.title).length > 0 && (
+                    <View style={styles.section}>
+                        <Text style={styles.sectionTitle}>Honors and Achievements</Text>
+                        <BulletList
+                            items={resume.achievements
+                                .filter(a => a.title)
+                                .map((a) =>
+                                    a.title +
+                                    (a.extraInformation ? ` – ${a.extraInformation}` : "") +
+                                    (a.year ? ` (${a.year})` : "")
+                                )}
+                        />
                     </View>
                 )}
 
